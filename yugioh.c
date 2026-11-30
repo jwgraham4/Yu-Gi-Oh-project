@@ -161,15 +161,19 @@ void battle(Player *player1, Player *player2) {
     else if (secondPlayer->health <= 0) {
         printf("%s Wins the battle!\n", firstPlayer->name);
     }
+    else {
+    printf("Neither player reached zero Life Points.\n");
+    printf("The battle ends in a draw!\n");
+}
 }
 
 int main(){
-    printf("Welcome to Yu-Gi-Oh\n\n");
     srand((unsigned int)time(NULL));  // Seed the random number generator for coin tosses
     char input[32];
     char choice = '\0';
     Player* playerList = NULL;  // this is the head of a linked list for all the players
     do{
+        printf("========== YU-GI-OH! CARD BATTLE ==========\n\n");
         printf("Main menu\n");
         printf("Press 1 to create a player\n");
         printf("Press 2 to battle other players\n");
