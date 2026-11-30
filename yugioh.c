@@ -61,7 +61,8 @@ void chooseCards(Queue **queue, Player *player) {
     enqueue(queue, chosenMonster);
     printf("%s has chosen %s.\n", player->name, chosenMonster.name);
 
-    //after a card is chosen, we will remove it from the players hand then draw a new card from the deck if there are any left
+    /*after a card is chosen, we will remove it from the players hand 
+        then draw a new card from the deck if there are any left*/
     if (hasCardsToDraw(player)) {
         Monster drawnMonster = popMonster(player);
         player->hand[choice - 1] = drawnMonster;
@@ -125,7 +126,12 @@ void battle(Player *player1, Player *player2) {
 
     //this is where the battle logic will go, we will compare the attack and defense cards and determine the winner of the round
     int round = 1;
-    while(firstPlayer->health > 0 && secondPlayer->health > 0) {
+    while (firstPlayer->health > 0 &&
+       secondPlayer->health > 0 &&
+       firstPlayer->attack->front != NULL &&
+       firstPlayer->defense->front != NULL &&
+       secondPlayer->attack->front != NULL &&
+       secondPlayer->defense->front != NULL) {
         printf("Round %d\n", round);
         Monster attackCard1 = dequeue(&firstPlayer->attack);
         Monster defenseCard1 = dequeue(&firstPlayer->defense);
@@ -176,12 +182,12 @@ int main(){
 
         switch (choice){
             case '1':
-                printf("creating player\n");
+                printf("Creating Player\n");
                 createPlayer(&playerList);  //the players are going to be connected by linked list
                 break;
 
             case '2':
-                printf("Get ready for battle");
+                printf("Get ready for battle:\n");
                 if (playerList == NULL || playerList->next == NULL) {
                     printf("Not enough players to battle. Create at least two players.\n");
                     break;
@@ -193,7 +199,7 @@ int main(){
             
             case '3':
                 
-                printf("Quitting the game\nThank you for playing!");
+                printf("The Game Has Ended\nThank you for playing!");
                 break;
 
             default:
