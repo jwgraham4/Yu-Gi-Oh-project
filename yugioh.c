@@ -19,7 +19,7 @@ void drawCards(Player *player, int numCards) {
             player->hand[i] = drawnMonster;
             printf("%s drew %s\n", player->name, drawnMonster.name);
         } else {
-            printf("%s has no more cards to draw!\n", player->name);
+            printf("%s Has no more cards to draw!\n", player->name);
             break;
         }
     }
@@ -42,7 +42,7 @@ void displayHand(Player *player) {
 
 void chooseCards(Queue **queue, Player *player) {
     displayHand(player);
-    printf("%s, choose a card (1-5): ", player->name);
+    printf("%s, Choose a card (1-5): ", player->name);
     int choice;
     scanf("%d", &choice);
     if (choice < 1 || choice > 5) {
@@ -59,7 +59,7 @@ void chooseCards(Queue **queue, Player *player) {
     }
 
     enqueue(queue, chosenMonster);
-    printf("%s has chosen %s.\n", player->name, chosenMonster.name);
+    printf("%s Has chosen %s.\n", player->name, chosenMonster.name);
 
     /*after a card is chosen, we will remove it from the players hand 
         then draw a new card from the deck if there are any left*/
@@ -156,10 +156,10 @@ void battle(Player *player1, Player *player2) {
         printf("It's a draw!\n");
     } 
     else if (firstPlayer->health <= 0) {
-        printf("%s wins the battle!\n", secondPlayer->name);
+        printf("%s Wins the battle!\n", secondPlayer->name);
     } 
     else if (secondPlayer->health <= 0) {
-        printf("%s wins the battle!\n", firstPlayer->name);
+        printf("%s Wins the battle!\n", firstPlayer->name);
     }
 }
 
